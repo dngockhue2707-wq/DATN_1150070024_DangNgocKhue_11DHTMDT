@@ -24,6 +24,7 @@ public partial class HoaDon
     public decimal TongTien { get; set; }
 
     public decimal SoTienConLai { get; set; }
+    public decimal SoTienHoanLai { get; set; }
 
     public string TrangThai { get; set; } = null!;
 

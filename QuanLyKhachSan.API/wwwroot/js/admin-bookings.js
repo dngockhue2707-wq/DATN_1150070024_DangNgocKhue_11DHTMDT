@@ -17,6 +17,7 @@ window.AdminBookings = {
         let bookings = [];
         let cancellations = [];
         let refunds = [];
+        let roomChangeHistory = [];
 
         const box = panel("Danh sách đặt phòng");
         const toolbar = el("div", "", "admin-booking-toolbar");
@@ -109,8 +110,31 @@ window.AdminBookings = {
             refundResults
         );
 
+        const roomHistoryBox = panel("Lịch sử đổi phòng");
+
+        const roomHistoryDescription = document.createElement("p");
+        roomHistoryDescription.textContent =
+            "Theo dõi nhân viên thực hiện đổi phòng, lý do và khoản chênh lệch.";
+
+        const roomHistoryRefresh = button(
+            "Cập nhật lịch sử",
+            () => refreshAll(),
+            "secondary"
+        );
+
+        const roomHistoryCount = document.createElement("p");
+        const roomHistoryResults = document.createElement("div");
+
+        roomHistoryBox.append(
+            roomHistoryDescription,
+            roomHistoryRefresh,
+            roomHistoryCount,
+            roomHistoryResults
+        );
+
         content.replaceChildren(
             box,
+            roomHistoryBox,
             cancelBox,
             refundBox
         );
@@ -587,16 +611,50 @@ window.AdminBookings = {
             }
         }
 
+        function renderRoomChangeHistory() {
+            roomHistoryCount.textContent =
+                `${roomChangeHistory.length} lượt đổi phòng`;
+
+            const rows = roomChangeHistory.map(item => [
+                `#${item.bookingId}`,
+                item.customer,
+                item.oldRoom,
+                item.newRoom,
+                item.employee,
+                dateTime(item.changedAt),
+                money(item.difference),
+                item.reason || "Không ghi chú"
+            ]);
+
+            roomHistoryResults.replaceChildren(
+                table(
+                    [
+                        "Mã đơn",
+                        "Khách hàng",
+                        "Phòng cũ",
+                        "Phòng mới",
+                        "Nhân viên",
+                        "Thời gian",
+                        "Chênh lệch",
+                        "Lý do đổi"
+                    ],
+                    rows
+                )
+            );
+        }
+
         async function refreshAll() {
             cancelRefresh.disabled = true;
 
             try {
                 const bookingData = await api("bookings");
 
-                const [cancelData, refundData] = await Promise.all([
-                    requestJson("/api/cancellations/management"),
-                    requestJson("/api/cancellations/refunds")
-                ]);
+                const [cancelData, refundData, historyData] =
+                    await Promise.all([
+                        requestJson("/api/cancellations/management"),
+                        requestJson("/api/cancellations/refunds"),
+                        requestJson("/api/admin/room-change-history")
+                    ]);
 
                 bookings = Array.isArray(bookingData.items)
                     ? bookingData.items
@@ -610,9 +668,14 @@ window.AdminBookings = {
                     ? refundData.refunds
                     : [];
 
+                roomChangeHistory = Array.isArray(historyData.items)
+                    ? historyData.items
+                    : [];
+
                 renderBookings();
                 renderCancellations();
                 renderRefunds();
+                renderRoomChangeHistory();
 
             } catch (error) {
                 showMessage(

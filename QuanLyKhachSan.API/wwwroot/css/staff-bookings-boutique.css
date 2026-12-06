@@ -456,3 +456,689 @@ body[data-page="bookings"] .staff-message:empty {
         font-size: 12px;
     }
 }
+.ks-room-reason {
+    padding: 12px 24px 16px;
+    border-top: 1px solid #eee5d9;
+    background: #fffdf9;
+}
+
+.ks-room-reason label {
+    display: block;
+    color: #493322;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.ks-room-reason textarea {
+    width: 100%;
+    box-sizing: border-box;
+    resize: vertical;
+    min-height: 75px;
+    border: 1px solid #e3d8c9;
+    border-radius: 9px;
+    padding: 11px 13px;
+    font: inherit;
+    font-size: 13px;
+    outline: none;
+    background: #fff;
+    color: #493322;
+}
+
+.ks-room-reason textarea:focus {
+    border-color: #946329;
+    box-shadow: 0 0 0 3px rgba(148, 99, 41, .1);
+}
+.ks-room-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: rgba(25, 18, 12, .68);
+    backdrop-filter: blur(5px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    animation: ksFadeIn .2s ease;
+}
+
+.ks-room-modal {
+    width: min(850px, 100%);
+    max-height: 88vh;
+    background: #fffdf9;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 24px 80px rgba(0,0,0,.3);
+    display: flex;
+    flex-direction: column;
+    animation: ksModalIn .25s ease;
+}
+
+.ks-room-header {
+    padding: 24px 28px;
+    background: #382719;
+    color: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.ks-room-header h2 {
+    font-family: Georgia, serif;
+    font-size: 23px;
+    margin: 0 0 6px;
+    color: #f4d49a;
+}
+
+.ks-room-header p {
+    margin: 0;
+    color: #dfd0bd;
+    font-size: 13px;
+}
+
+.ks-room-close {
+    border: 1px solid rgba(255,255,255,.25);
+    background: transparent;
+    color: white;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.ks-room-close:hover {
+    background: rgba(255,255,255,.15);
+}
+
+.ks-room-summary {
+    margin: 20px 24px 8px;
+    padding: 17px 20px;
+    border: 1px solid #e8dccb;
+    background: #f8f2e9;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.ks-room-summary small {
+    display: block;
+    color: #8b7966;
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.ks-room-summary strong {
+    color: #493322;
+    font-size: 17px;
+}
+
+.ks-room-modal .ks-room-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: minmax(155px, auto);
+    align-content: start;
+    align-items: stretch;
+    gap: 14px;
+    padding: 14px 24px 20px;
+    width: 100%;
+    min-height: 220px;
+    max-height: 380px;
+    flex: 0 1 auto;
+    overflow-y: auto;
+    overflow-x: hidden;
+    box-sizing: border-box;
+}
+
+.ks-room-modal .ks-room-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    width: 100%;
+    min-width: 0;
+    min-height: 155px;
+    height: auto;
+    padding: 16px;
+    background: #fff;
+    color: #493322;
+    border: 1px solid #e6ded3;
+    border-radius: 13px;
+    text-align: left;
+    white-space: normal;
+    line-height: 1.5;
+    overflow: visible;
+    cursor: pointer;
+}
+
+.ks-room-modal .ks-room-card.selected {
+    border: 2px solid #9a672b;
+    background: #fff9ef;
+}
+
+.ks-room-modal .ks-room-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.ks-room-modal .ks-room-number {
+    color: #493322;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.ks-room-modal .ks-room-type {
+    color: #8a7867;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.ks-room-modal .ks-room-price {
+    color: #513922;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.ks-room-modal .ks-room-difference {
+    margin-top: 10px;
+    padding-top: 9px;
+    border-top: 1px solid #eee7dd;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+@media (max-width: 600px) {
+    .ks-room-modal .ks-room-list {
+        grid-template-columns: 1fr;
+        min-height: 180px;
+        max-height: 320px;
+        padding: 12px 15px;
+    }
+}
+
+.ks-room-card {
+    border: 1px solid #e6ded3;
+    border-radius: 13px;
+    padding: 16px;
+    background: white;
+    cursor: pointer;
+    transition: .18s ease;
+    text-align: left;
+    color: #493322;
+    position: relative;
+}
+
+.ks-room-card:hover {
+    border-color: #ae8045;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 18px rgba(87,58,27,.09);
+}
+
+.ks-room-card.selected {
+    border: 2px solid #9a672b;
+    background: #fff9ef;
+    box-shadow: 0 0 0 3px rgba(154,103,43,.1);
+}
+
+.ks-room-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 13px;
+}
+
+.ks-room-number {
+    font-family: Georgia, serif;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.ks-room-type {
+    color: #8a7867;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.ks-room-price {
+    font-size: 16px;
+    font-weight: 700;
+    color: #513922;
+}
+
+.ks-room-price small {
+    font-size: 11px;
+    color: #938271;
+    font-weight: 400;
+}
+
+.ks-room-difference {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid #eee7dd;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.ks-room-difference.up {
+    color: #b36b25;
+}
+
+.ks-room-difference.down {
+    color: #31805a;
+}
+
+.ks-room-difference.same {
+    color: #84796c;
+}
+
+.ks-room-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 5px 8px;
+    border-radius: 20px;
+    background: #f1eadf;
+    color: #79572f;
+}
+
+.ks-room-selected-mark {
+    display: none;
+    color: #936326;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.ks-room-card.selected .ks-room-selected-mark {
+    display: inline;
+}
+
+.ks-room-footer {
+    padding: 17px 24px;
+    border-top: 1px solid #eee5d9;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    background: #fff;
+}
+
+.ks-room-footer-note {
+    font-size: 12px;
+    color: #887967;
+    line-height: 1.5;
+}
+
+.ks-room-actions {
+    display: flex;
+    gap: 9px;
+    flex-shrink: 0;
+}
+
+.ks-room-btn {
+    border: 0;
+    border-radius: 9px;
+    padding: 11px 19px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.ks-room-btn.cancel {
+    background: #f1ece5;
+    color: #594635;
+}
+
+.ks-room-btn.confirm {
+    background: #946329;
+    color: white;
+}
+
+.ks-room-btn.confirm:hover {
+    background: #754b20;
+}
+
+.ks-room-btn:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+.ks-room-reason {
+    padding: 12px 24px 16px;
+    border-top: 1px solid #eee5d9;
+    background: #fffdf9;
+}
+
+.ks-room-reason label {
+    display: block;
+    color: #493322;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.ks-room-reason textarea {
+    width: 100%;
+    box-sizing: border-box;
+    resize: vertical;
+    min-height: 75px;
+    border: 1px solid #e3d8c9;
+    border-radius: 9px;
+    padding: 11px 13px;
+    font: inherit;
+    font-size: 13px;
+    outline: none;
+    background: #fff;
+    color: #493322;
+}
+
+.ks-room-reason textarea:focus {
+    border-color: #946329;
+    box-shadow: 0 0 0 3px rgba(148, 99, 41, .1);
+}
+
+@keyframes ksFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes ksModalIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media (max-width: 600px) {
+    .ks-room-overlay {
+        padding: 10px;
+    }
+
+    .ks-room-list {
+        grid-template-columns: 1fr;
+        padding: 10px 15px;
+    }
+
+    .ks-room-summary {
+        margin: 12px 15px 5px;
+    }
+
+    .ks-room-header {
+        padding: 18px;
+    }
+
+    .ks-room-footer {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .ks-room-actions {
+        width: 100%;
+    }
+
+    .ks-room-actions button {
+        flex: 1;
+    }
+}
+.ks-room-modal {
+    max-height: 90vh;
+    min-height: 0;
+}
+
+.ks-room-modal .ks-room-list-title {
+    flex-shrink: 0;
+}
+
+.ks-room-modal .ks-room-reason {
+    flex-shrink: 0;
+}
+
+.ks-room-modal .ks-room-footer {
+    flex-shrink: 0;
+}
+/* Điều chỉnh tổng thể modal đổi phòng */
+.ks-room-modal {
+    width: min(850px, 100%);
+    height: min(760px, calc(100vh - 40px));
+    max-height: calc(100vh - 40px);
+    min-height: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+}
+
+/* Phần đầu modal */
+.ks-room-modal .ks-room-header {
+    flex-shrink: 0;
+}
+
+/* Thông tin phòng hiện tại */
+.ks-room-modal .ks-room-summary {
+    flex-shrink: 0;
+}
+
+/* Tiêu đề danh sách phòng */
+.ks-room-modal .ks-room-list-title {
+    flex-shrink: 0;
+    padding: 14px 24px 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #493322;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+/* Danh sách phòng tự cuộn */
+.ks-room-modal .ks-room-list {
+    flex: 1 1 0;
+    min-height: 0;
+    max-height: none;
+    overflow-y: auto;
+    overflow-x: hidden;
+    align-content: start;
+    grid-auto-rows: minmax(145px, auto);
+    padding: 12px 24px;
+    scrollbar-width: thin;
+    scrollbar-color: #b69a75 #f3eee7;
+}
+
+/* Ô nhập lý do luôn hiển thị */
+.ks-room-modal .ks-room-reason {
+    flex: 0 0 auto;
+    padding: 14px 24px;
+    background: #fffdf9;
+    border-top: 1px solid #eee5d9;
+}
+
+.ks-room-modal .ks-room-reason textarea {
+    display: block;
+    width: 100%;
+    min-height: 75px;
+    box-sizing: border-box;
+}
+
+/* Khu vực nút thao tác */
+.ks-room-modal .ks-room-footer {
+    flex: 0 0 auto;
+    padding: 15px 24px;
+    background: white;
+    border-top: 1px solid #eee5d9;
+}
+
+/* Điện thoại */
+@media (max-width: 600px) {
+    .ks-room-modal {
+        height: calc(100vh - 24px);
+        max-height: calc(100vh - 24px);
+    }
+
+    .ks-room-modal .ks-room-list {
+        grid-template-columns: 1fr;
+        padding: 10px 15px;
+    }
+
+    .ks-room-modal .ks-room-reason {
+        padding: 12px 15px;
+    }
+
+    .ks-room-modal .ks-room-footer {
+        padding: 12px 15px;
+    }
+}
+/* Modal đổi phòng */
+.ks-room-overlay {
+    padding: 12px;
+    align-items: center;
+    justify-content: center;
+}
+
+.ks-room-modal {
+    width: min(900px, 100%);
+    height: min(640px, calc(100vh - 24px));
+    max-height: calc(100vh - 24px);
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-sizing: border-box;
+    border-radius: 18px;
+}
+
+/* Header */
+.ks-room-modal .ks-room-header {
+    flex: 0 0 76px;
+    box-sizing: border-box;
+    padding: 15px 25px;
+}
+
+/* Thông tin phòng hiện tại */
+.ks-room-modal .ks-room-summary {
+    flex: 0 0 88px;
+    box-sizing: border-box;
+    margin: 12px 22px 8px;
+    padding: 12px 18px;
+}
+
+/* Tiêu đề danh sách */
+.ks-room-modal .ks-room-list-title {
+    flex: 0 0 42px;
+    box-sizing: border-box;
+    padding: 8px 22px;
+    margin: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+}
+
+/* Vùng danh sách phòng */
+.ks-room-modal .ks-room-list {
+    flex: 1 1 auto;
+    height: auto;
+    min-height: 140px;
+    max-height: none;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 10px 22px 14px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: minmax(135px, auto);
+    align-content: start;
+    align-items: stretch;
+    gap: 12px;
+    box-sizing: border-box;
+}
+
+/* Thẻ phòng */
+.ks-room-modal .ks-room-card {
+    width: 100%;
+    min-width: 0;
+    min-height: 135px;
+    height: auto;
+    box-sizing: border-box;
+    padding: 13px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+/* Lý do đổi phòng */
+.ks-room-modal .ks-room-reason {
+    flex: 0 0 112px;
+    box-sizing: border-box;
+    padding: 10px 22px;
+    overflow: hidden;
+}
+
+.ks-room-modal .ks-room-reason label {
+    margin-bottom: 6px;
+}
+
+.ks-room-modal .ks-room-reason textarea {
+    width: 100%;
+    height: 65px;
+    min-height: 65px;
+    max-height: 65px;
+    resize: none;
+    box-sizing: border-box;
+}
+
+/* Footer */
+.ks-room-modal .ks-room-footer {
+    flex: 0 0 62px;
+    box-sizing: border-box;
+    padding: 10px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Không để các khu vực bị co bất thường */
+.ks-room-modal .ks-room-header,
+.ks-room-modal .ks-room-summary,
+.ks-room-modal .ks-room-list-title,
+.ks-room-modal .ks-room-reason,
+.ks-room-modal .ks-room-footer {
+    flex-shrink: 0;
+}
+
+@media (max-width: 600px) {
+    .ks-room-modal {
+        width: 100%;
+        height: calc(100vh - 24px);
+    }
+
+    .ks-room-modal .ks-room-list {
+        grid-template-columns: 1fr;
+        min-height: 120px;
+        padding: 10px 14px;
+    }
+
+    .ks-room-modal .ks-room-summary {
+        margin: 10px 14px;
+    }
+
+    .ks-room-modal .ks-room-reason {
+        padding: 10px 14px;
+    }
+
+    .ks-room-modal .ks-room-footer {
+        padding: 10px 14px;
+    }
+
+    .ks-room-footer-note {
+        display: none;
+    }
+}

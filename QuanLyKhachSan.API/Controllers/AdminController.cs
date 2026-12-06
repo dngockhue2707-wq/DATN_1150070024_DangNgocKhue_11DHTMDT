@@ -6,6 +6,7 @@ using QuanLyKhachSan.API.Data;
 using QuanLyKhachSan.API.Data.Entities;
 using Microsoft.AspNetCore.Identity;
 using System.Text.RegularExpressions;
+using System.Data;
 
 namespace QuanLyKhachSan.API.Controllers;
 
@@ -44,6 +45,10 @@ public class AdminServiceDto
     public decimal Price { get; set; }
     public string Description { get; set; } = "";
     public bool Active { get; set; } = true;
+}
+public class AdminCustomerCCCDDto
+{
+    public string CCCD { get; set; } = "";
 }
 
 [ApiController]
@@ -206,6 +211,80 @@ public class AdminController : ControllerBase
             success = true,
             message = "Đã cập nhật phòng."
         });
+    }
+
+    [HttpGet("room-change-history")]
+    public async Task<IActionResult> RoomChangeHistory()
+    {
+        var connection = _db.Database.GetDbConnection();
+        bool shouldClose = connection.State != ConnectionState.Open;
+
+        if (shouldClose)
+            await connection.OpenAsync();
+
+        try
+        {
+            await using var command = connection.CreateCommand();
+
+            command.CommandText = @"
+                SELECT
+                    ls.MaLichSu,
+                    ls.MaDatPhong,
+                    kh.HoTen AS KhachHang,
+                    pc.SoPhong AS PhongCu,
+                    pn.SoPhong AS PhongMoi,
+                    nv.HoTen AS NhanVien,
+                    ls.GiaCu,
+                    ls.GiaMoi,
+                    ls.SoDemDieuChinh,
+                    ls.ChenhLech,
+                    ls.LyDo,
+                    ls.NgayDoi
+                FROM dbo.LichSuDoiPhong ls
+                INNER JOIN dbo.DatPhong dp
+                    ON ls.MaDatPhong = dp.MaDatPhong
+                INNER JOIN dbo.KhachHang kh
+                    ON dp.MaKhachHang = kh.MaKhachHang
+                INNER JOIN dbo.Phong pc
+                    ON ls.MaPhongCu = pc.MaPhong
+                INNER JOIN dbo.Phong pn
+                    ON ls.MaPhongMoi = pn.MaPhong
+                INNER JOIN dbo.NhanVien nv
+                    ON ls.MaNhanVien = nv.MaNhanVien
+                ORDER BY ls.NgayDoi DESC;";
+
+            var items = new List<object>();
+
+            await using var reader = await command.ExecuteReaderAsync();
+
+            while (await reader.ReadAsync())
+            {
+                items.Add(new
+                {
+                    id = reader.GetInt32(0),
+                    bookingId = reader.GetInt32(1),
+                    customer = reader.GetString(2),
+                    oldRoom = reader.GetString(3),
+                    newRoom = reader.GetString(4),
+                    employee = reader.GetString(5),
+                    oldPrice = reader.GetDecimal(6),
+                    newPrice = reader.GetDecimal(7),
+                    remainingNights = reader.GetInt32(8),
+                    difference = reader.GetDecimal(9),
+                    reason = reader.IsDBNull(10)
+                        ? ""
+                        : reader.GetString(10),
+                    changedAt = reader.GetDateTime(11)
+                });
+            }
+
+            return Ok(new { items });
+        }
+        finally
+        {
+            if (shouldClose)
+                await connection.CloseAsync();
+        }
     }
 
     [HttpGet("bookings")]
@@ -376,6 +455,8 @@ public class AdminController : ControllerBase
                 name = customer.HoTen,
                 phone = customer.SoDienThoai ?? "",
                 email = customer.Email ?? "",
+                dateOfBirth = customer.NgaySinh,
+                gender = customer.GioiTinh,
                 address = customer.DiaChi ?? "",
                 createdAt = customer.NgayTao,
                 username = account != null
@@ -385,6 +466,144 @@ public class AdminController : ControllerBase
         ).AsNoTracking().ToListAsync();
 
         return Ok(new { items });
+    }
+
+    [HttpGet("customers/{id:int}/cccd")]
+    public async Task<IActionResult> GetCustomerCCCD(
+        int id,
+        [FromQuery] bool reveal = false)
+    {
+        try
+        {
+            var connection = _db.Database.GetDbConnection();
+
+            bool shouldClose =
+                connection.State != ConnectionState.Open;
+
+            if (shouldClose)
+                await connection.OpenAsync();
+
+            try
+            {
+                await using var command = connection.CreateCommand();
+
+                command.CommandText = "dbo.Admin_ReadCustomerCCCD";
+                command.CommandType = CommandType.StoredProcedure;
+
+                var idParam = command.CreateParameter();
+                idParam.ParameterName = "@Id";
+                idParam.Value = id;
+                command.Parameters.Add(idParam);
+
+                var revealParam = command.CreateParameter();
+                revealParam.ParameterName = "@Reveal";
+                revealParam.Value = reveal;
+                command.Parameters.Add(revealParam);
+
+                var result = await command.ExecuteScalarAsync();
+
+                if (result == null || result == DBNull.Value)
+                {
+                    return NotFound(new
+                    {
+                        message = "Không tìm thấy CCCD."
+                    });
+                }
+
+                return Ok(new
+                {
+                    success = true,
+                    identityNumber = result.ToString()
+                });
+            }
+            finally
+            {
+                if (shouldClose)
+                    await connection.CloseAsync();
+            }
+        }
+        catch (Exception)
+        {
+            return StatusCode(500, new
+            {
+                message = "Không thể truy xuất CCCD."
+            });
+        }
+    }
+
+    [HttpPut("customers/{id:int}/cccd")]
+    public async Task<IActionResult> UpdateCustomerCCCD(
+        int id,
+        [FromBody] AdminCustomerCCCDDto dto)
+    {
+        if (!await ValidCsrf())
+        {
+            return BadRequest(new
+            {
+                message = "Mã bảo vệ không hợp lệ."
+            });
+        }
+
+        string cccd = dto.CCCD?.Trim() ?? "";
+
+        if (!Regex.IsMatch(cccd, @"^[0-9]{12}$"))
+        {
+            return BadRequest(new
+            {
+                message = "CCCD phải gồm đúng 12 chữ số."
+            });
+        }
+
+        try
+        {
+            var connection = _db.Database.GetDbConnection();
+
+            bool shouldClose =
+                connection.State != ConnectionState.Open;
+
+            if (shouldClose)
+                await connection.OpenAsync();
+
+            try
+            {
+                await using var command = connection.CreateCommand();
+
+                command.CommandText = "dbo.Admin_WriteCustomerCCCD";
+                command.CommandType = CommandType.StoredProcedure;
+
+                var idParam = command.CreateParameter();
+                idParam.ParameterName = "@Id";
+                idParam.Value = id;
+                command.Parameters.Add(idParam);
+
+                var cccdParam = command.CreateParameter();
+                cccdParam.ParameterName = "@CCCD";
+                cccdParam.Value = cccd;
+                cccdParam.DbType = DbType.AnsiString;
+                cccdParam.Size = 20;
+                command.Parameters.Add(cccdParam);
+
+                await command.ExecuteNonQueryAsync();
+
+                return Ok(new
+                {
+                    success = true,
+                    message = "Cập nhật CCCD thành công."
+                });
+            }
+            finally
+            {
+                if (shouldClose)
+                    await connection.CloseAsync();
+            }
+        }
+        catch (Exception)
+        {
+            return StatusCode(500, new
+            {
+                message = "Không thể cập nhật CCCD."
+            });
+        }
     }
 
     [HttpPost("employees")]

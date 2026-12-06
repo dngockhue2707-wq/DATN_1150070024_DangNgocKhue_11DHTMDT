@@ -1,4 +1,4 @@
 Vai trò	Tên đăng nhập	Mật khẩu 
-Quản trị	admin_KS	KS@QuanTri2026!
-Nhân viên	nhanvien_KS	KS@LeTan2026!  "KS@Staff2026!#"
-Khách hàng	khach_KS	KS@Khach2026!
+Quản trị	admin_dnk	DNK@QuanTri2026!
+Nhân viên	nhanvien_dnk	DNK@LeTan2026!  "KS@Staff2026!#"
+Khách hàng	khach_KS	DNK@Khach2026!

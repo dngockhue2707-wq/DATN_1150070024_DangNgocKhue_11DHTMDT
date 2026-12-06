@@ -155,6 +155,7 @@
                             <tr>
                                 <th>Mã KH</th>
                                 <th>Khách hàng</th>
+                                <th>Giới tính</th>
                                 <th>Tài khoản</th>
                                 <th>Số điện thoại</th>
                                 <th>Email</th>
@@ -163,7 +164,7 @@
                         </thead>
                         <tbody id="customersTableBody">
                             <tr>
-                                <td colspan="6" class="customer-empty">
+                                <td colspan="7" class="customer-empty">
                                     Đang tải dữ liệu...
                                 </td>
                             </tr>
@@ -277,10 +278,35 @@
                             <span>Email</span>
                             <strong id="detailCustomerEmail">—</strong>
                         </div>
+                        
+                        <div class="customer-detail-item customer-detail-full">
+                            <span>CCCD khách hàng</span>
 
-                        <div class="customer-detail-item">
-                            <span>CCCD</span>
-                            <strong id="detailCustomerIdentity">—</strong>
+                            <div class="customer-cccd-controls">
+                                <strong id="detailCustomerIdentity">************</strong>
+
+                                <button type="button"
+                                        id="toggleCustomerCCCD"
+                                        class="customer-outline-button">
+                                    Xem CCCD
+                                </button>
+                            </div>
+
+                            <div class="customer-cccd-edit">
+                                <input type="text"
+                                    id="editCustomerCCCD"
+                                    maxlength="12"
+                                    inputmode="numeric"
+                                    placeholder="Nhập CCCD gồm 12 chữ số">
+
+                                <button type="button"
+                                        id="saveCustomerCCCD"
+                                        class="customer-view-button">
+                                    Cập nhật CCCD
+                                </button>
+                            </div>
+
+                            <p id="customerCCCDMessage"></p>
                         </div>
 
                         <div class="customer-detail-item">

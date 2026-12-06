@@ -1,0 +1,9 @@
+D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net8.0\QuanLyKhachSan.API.csproj.AssemblyReference.cache
+D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net8.0\rpswa.dswa.cache.json
+D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net8.0\QuanLyKhachSan.API.GeneratedMSBuildEditorConfig.editorconfig
+D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net8.0\QuanLyKhachSan.API.AssemblyInfoInputs.cache
+D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net8.0\QuanLyKhachSan.API.AssemblyInfo.cs
+D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net8.0\QuanLyKhachSan.API.csproj.CoreCompileInputs.cache
+D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net8.0\QuanLyKhachSan.API.MvcApplicationPartsAssemblyInfo.cs
+D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net8.0\QuanLyKhachSan.API.MvcApplicationPartsAssemblyInfo.cache
+D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net8.0\QuanLyKhachSan.API.sourcelink.json

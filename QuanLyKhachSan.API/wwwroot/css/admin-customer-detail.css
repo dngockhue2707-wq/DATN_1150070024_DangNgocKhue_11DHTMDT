@@ -455,3 +455,30 @@ body[data-page="customers"] .customer-dialog-close-button:hover {
         width: 100%;
     }
 }
+
+.customer-cccd-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.customer-cccd-edit {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+}
+
+.customer-cccd-edit input {
+    flex: 1;
+    min-width: 180px;
+    padding: 10px 12px;
+    border: 1px solid #d5dce5;
+    border-radius: 8px;
+}
+
+#customerCCCDMessage {
+    margin-top: 8px;
+    font-size: 13px;
+}
