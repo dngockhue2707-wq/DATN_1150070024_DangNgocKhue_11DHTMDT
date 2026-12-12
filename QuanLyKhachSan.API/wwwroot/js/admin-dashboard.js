@@ -160,6 +160,14 @@ document.addEventListener("DOMContentLoaded", async () => {
         $("totalEmployees").textContent =
             number(data.totalEmployees);
 
+        $("occupancyRate").textContent =
+            `${Number(data.occupancyRate || 0)
+                .toLocaleString("vi-VN")}%`;
+
+        $("occupiedRooms").textContent =
+            `${number(data.occupiedRooms)} / ` +
+            `${number(totalRooms)} phòng đang sử dụng`;
+
         updateDonut(totalRooms, availableRooms);
     }
 

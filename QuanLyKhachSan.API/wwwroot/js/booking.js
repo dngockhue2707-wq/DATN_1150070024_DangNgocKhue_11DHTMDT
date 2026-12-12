@@ -4,9 +4,8 @@
 document.addEventListener("DOMContentLoaded", async () => {
     const params = new URLSearchParams(window.location.search);
 
-    const roomTypeId = Number(
-        params.get("roomId") || params.get("roomTypeId")
-    );
+    const roomId = Number(params.get("roomId"));
+    let roomTypeId = 0;
 
     const form = document.getElementById("bookingForm");
     const checkIn = document.getElementById("checkIn");
@@ -158,8 +157,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 
     async function loadRoom() {
-        if (!Number.isInteger(roomTypeId) || roomTypeId <= 0) {
-            showMessage("Chưa chọn loại phòng.");
+        if (!Number.isInteger(roomId) || roomId <= 0) {
+            showMessage("Chưa chọn phòng.");
             button.disabled = true;
             return;
         }
@@ -167,32 +166,51 @@ document.addEventListener("DOMContentLoaded", async () => {
         button.disabled = true;
 
         try {
-            const response = await fetch(`/api/rooms/${roomTypeId}`, {
-                credentials: "same-origin"
-            });
+            const response = await fetch(
+                `/api/rooms/by-room/${roomId}`,
+                {
+                    credentials: "same-origin",
+                    cache: "no-store"
+                }
+            );
 
-            const data = await response.json().catch(() => ({}));
+            const data = await response.json()
+                .catch(() => ({}));
 
             if (!response.ok) {
                 throw new Error(
-                    data.message || "Không tìm thấy loại phòng."
+                    data.message || "Không tìm thấy phòng."
                 );
             }
 
             room = data.room;
 
             if (!room) {
-                throw new Error("Không nhận được thông tin loại phòng.");
+                throw new Error(
+                    "Không nhận được thông tin phòng."
+                );
+            }
+
+            roomTypeId = Number(room.maLoaiPhong);
+
+            if (!Number.isInteger(roomTypeId) ||
+                roomTypeId <= 0) {
+                throw new Error(
+                    "Mã loại phòng không hợp lệ."
+                );
             }
 
             price = Number(room.giaCoBan);
 
             if (!Number.isFinite(price) || price <= 0) {
-                throw new Error("Giá loại phòng chưa được thiết lập.");
+                throw new Error(
+                    "Giá phòng chưa được thiết lập."
+                );
             }
 
             if (selectedRoom) {
-                selectedRoom.textContent = room.tenLoaiPhong;
+                selectedRoom.textContent =
+                    `${room.tenLoaiPhong} - Phòng ${room.soPhong}`;
             }
 
             if (nightlyPrice) {
@@ -201,8 +219,15 @@ document.addEventListener("DOMContentLoaded", async () => {
 
             updateTotal();
             button.disabled = false;
+
         } catch (error) {
-            showMessage(error.message || "Không thể tải thông tin phòng.");
+            room = null;
+
+            showMessage(
+                error.message ||
+                "Không thể tải thông tin phòng."
+            );
+
             button.disabled = true;
         }
     }
@@ -317,12 +342,13 @@ document.addEventListener("DOMContentLoaded", async () => {
                     "X-CSRF-TOKEN": csrfToken
                 },
                 body: JSON.stringify({
-                    roomTypeId,
-                    checkIn: checkIn.value,
-                    checkOut: checkOut.value,
-                    adults: adultCount,
-                    children: childCount,
-                    note: note ? note.value.trim() : ""
+                        roomId,
+                        roomTypeId,
+                        checkIn: checkIn.value,
+                        checkOut: checkOut.value,
+                        adults: adultCount,
+                        children: childCount,
+                        note: note ? note.value.trim() : ""
                 })
             });
 

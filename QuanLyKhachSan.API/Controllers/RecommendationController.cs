@@ -1,4 +1,3 @@
-
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -44,6 +43,22 @@ public class RecommendationController : ControllerBase
         return Recommend(checkIn, checkOut, top, false);
     }
 
+    [HttpGet("mine/evaluation")]
+    public Task<IActionResult> EvaluateMine(
+        [FromQuery] DateTime? checkIn,
+        [FromQuery] DateTime? checkOut,
+        [FromQuery] bool useHistory = true)
+    {
+        return Recommend(
+            checkIn,
+            checkOut,
+            5,
+            false,
+            true,
+            useHistory
+        );
+    }
+
     [HttpPost("mine/save")]
     public Task<IActionResult> SaveMine(
         [FromQuery] DateTime? checkIn,
@@ -57,7 +72,9 @@ public class RecommendationController : ControllerBase
         DateTime? checkIn,
         DateTime? checkOut,
         int top,
-        bool save)
+        bool save,
+        bool evaluation = false,
+        bool useHistory = true)
     {
         if (!int.TryParse(
             User.FindFirstValue(ClaimTypes.NameIdentifier),
@@ -160,6 +177,11 @@ public class RecommendationController : ControllerBase
                     ) * factor;
                 })
             );
+
+        if (!useHistory)
+        {
+            history.Clear();
+        }
 
         decimal maxHistory = history.Count > 0
             ? history.Values.Max()
@@ -390,6 +412,16 @@ public class RecommendationController : ControllerBase
             decimal totalPrice =
                 roomType.GiaCoBan * nights;
 
+            decimal? minBudget = profile?.NganSachToiThieu;
+            decimal? maxBudget = profile?.NganSachToiDa;
+
+            // Loại phòng vượt ngân sách tối đa
+            if (maxBudget is > 0m &&
+                totalPrice > maxBudget.Value)
+            {
+                continue;
+            }
+
             List<string> reasons = new();
 
             // A. CONTENT-BASED - COSINE SIMILARITY
@@ -449,43 +481,20 @@ public class RecommendationController : ControllerBase
 
             decimal budgetScore = 0.5m;
 
-            decimal? minBudget =
-                profile?.NganSachToiThieu;
-
-            decimal? maxBudget =
-                profile?.NganSachToiDa;
-
-            if (minBudget.HasValue ||
-                maxBudget.HasValue)
+            if (minBudget.HasValue || maxBudget.HasValue)
             {
                 bool inRange =
                     (!minBudget.HasValue ||
-                     totalPrice >= minBudget.Value)
+                    totalPrice >= minBudget.Value)
                     &&
                     (!maxBudget.HasValue ||
-                     totalPrice <= maxBudget.Value);
+                    totalPrice <= maxBudget.Value);
+
+                budgetScore = inRange ? 1m : 0.6m;
 
                 if (inRange)
                 {
-                    budgetScore = 1m;
-
-                    reasons.Add(
-                        "Phù hợp ngân sách lưu trú"
-                    );
-                }
-                else if (
-                    maxBudget is > 0m &&
-                    totalPrice > maxBudget.Value)
-                {
-                    budgetScore = Math.Clamp(
-                        maxBudget.Value / totalPrice,
-                        0m,
-                        0.8m
-                    );
-                }
-                else
-                {
-                    budgetScore = 0.6m;
+                    reasons.Add("Phù hợp ngân sách lưu trú");
                 }
             }
 
@@ -638,19 +647,13 @@ public class RecommendationController : ControllerBase
                 AvailableRoomCount = count,
 
                 ContentBasedScore = Math.Round(
-                    contentBased * 100m,
-                    2
-                ),
+                    contentBased * 100m, 6),
 
                 WeightedScoringScore = Math.Round(
-                    weighted * 100m,
-                    2
-                ),
+                    weighted * 100m, 6),
 
                 Score = Math.Round(
-                    final * 100m,
-                    2
-                ),
+                    final * 100m, 6),
 
                 BudgetScore = Math.Round(
                     budgetScore * 100m,
@@ -701,10 +704,39 @@ public class RecommendationController : ControllerBase
 
         // 9. XẾP HẠNG TOP-N
 
+        // 9. XẾP HẠNG VÀ TĂNG TÍNH ĐA DẠNG TOP-N
+
         var ranked = candidates
+            .GroupBy(x => x.RoomTypeId)
+            .Select(g => g
+                .OrderByDescending(x => x.Score)
+                .ThenBy(x => x.TotalPrice)
+                .First())
             .OrderByDescending(x => x.Score)
             .ThenBy(x => x.TotalPrice)
             .Take(top)
+            .ToList();
+
+        if (ranked.Count < top)
+        {
+            var selectedRoomIds = ranked
+                .Select(x => x.RoomId)
+                .ToHashSet();
+
+            var remaining = candidates
+                .Where(x => !selectedRoomIds.Contains(x.RoomId))
+                .OrderByDescending(x => x.Score)
+                .ThenBy(x => x.TotalPrice)
+                .Take(top - ranked.Count);
+
+            ranked.AddRange(remaining);
+        }
+
+        // Sắp xếp lại danh sách cuối cùng
+        ranked = ranked
+            .OrderByDescending(x => x.Score)
+            .ThenBy(x => x.TotalPrice)
+            .ThenBy(x => x.RoomId)
             .ToList();
 
         for (int i = 0; i < ranked.Count; i++)
@@ -766,6 +798,11 @@ public class RecommendationController : ControllerBase
             hasPreferences = profile != null,
 
             totalCandidates = candidates.Count,
+            evaluationCandidates = evaluation
+                ? candidates
+                : null,
+
+            historyEnabled = useHistory,
 
             saved = save,
 

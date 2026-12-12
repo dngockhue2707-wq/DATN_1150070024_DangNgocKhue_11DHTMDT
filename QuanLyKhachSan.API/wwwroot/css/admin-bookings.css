@@ -121,3 +121,7 @@
         grid-template-columns: 1fr;
     }
 }
+.admin-booking-status[data-status="No-show"] {
+    background: #fee2e2;
+    color: #b42318;
+}

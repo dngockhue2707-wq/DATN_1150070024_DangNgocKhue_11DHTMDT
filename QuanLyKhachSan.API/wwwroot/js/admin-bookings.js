@@ -37,7 +37,8 @@ window.AdminBookings = {
             ["Đã đặt cọc", "Đã đặt cọc"],
             ["Đã nhận phòng", "Đã nhận phòng"],
             ["Đã trả phòng", "Đã trả phòng"],
-            ["Đã hủy", "Đã hủy"]
+            ["Đã hủy", "Đã hủy"],
+            ["No-show", "Khách không đến"]
         ].forEach(([value, label]) => {
             statusFilter.add(new Option(label, value));
         });
@@ -276,9 +277,33 @@ window.AdminBookings = {
                     actions.textContent = "—";
                 }
 
+                if (
+                    item.status === "Đã nhận phòng" &&
+                    !pending
+                ) {
+                    actions.replaceChildren();
+
+                    actions.appendChild(
+                        button(
+                            "Gia hạn",
+                            () => window.extendStay(
+                                item,
+                                async message => {
+                                    showMessage(message);
+                                    await refreshAll();
+                                },
+                                message => showMessage(message)
+                            ),
+                            "secondary"
+                        )
+                    );
+                }
+
                 const status = el(
                     "span",
-                    item.status,
+                    item.status === "No-show"
+                        ? "Khách không đến"
+                        : item.status,
                     "admin-booking-status"
                 );
 

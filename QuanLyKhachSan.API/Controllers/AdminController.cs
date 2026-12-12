@@ -94,6 +94,16 @@ public class AdminController : ControllerBase
         var availableRooms = await _db.Set<Phong>()
             .CountAsync(x => x.TrangThai == "Trống");
 
+        var occupiedRooms = await _db.Set<Phong>()
+            .CountAsync(x => x.TrangThai == "Đang sử dụng");
+
+        decimal occupancyRate = totalRooms > 0
+            ? Math.Round(
+                (decimal)occupiedRooms / totalRooms * 100m,
+                2
+            )
+            : 0m;
+
         var pendingBookings = await _db.Set<DatPhong>()
             .CountAsync(x => x.TrangThai == "Chờ xác nhận");
 
@@ -113,7 +123,9 @@ public class AdminController : ControllerBase
             pendingBookings,
             totalCustomers,
             totalEmployees,
-            activeServices
+            activeServices,
+            occupiedRooms,
+            occupancyRate
         });
     }
 

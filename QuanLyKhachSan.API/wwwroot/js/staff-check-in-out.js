@@ -67,13 +67,16 @@ document.addEventListener("staff-auth-ready", () => {
         const types = {
             "Đã xác nhận": "confirmed",
             "Đã đặt cọc": "deposit",
-            "Đã nhận phòng": "occupied"
+            "Đã nhận phòng": "occupied",
+            "No-show": "noshow"
         };
 
         return create(
             "span",
             "sc-status " + (types[status] || "neutral"),
-            status
+            status === "No-show"
+                ? "Khách không đến"
+                : status
         );
     };
 
@@ -354,7 +357,7 @@ document.addEventListener("staff-auth-ready", () => {
         const submit = create(
             "button",
             "sc-identity-btn sc-identity-submit",
-            "Xác nhận và Check-in"
+            "Xác nhận nhận phòng"
         );
 
         submit.type = "button";
@@ -477,7 +480,7 @@ document.addEventListener("staff-auth-ready", () => {
 
             ui.submit.textContent = hasCccd
                 ? "Xác nhận và Check-in"
-                : "Lưu CCCD và Check-in";
+                : "Xác nhận nhận phòng";
 
         } catch (error) {
             ui.error.textContent = error.message;
@@ -527,10 +530,43 @@ document.addEventListener("staff-auth-ready", () => {
 
                 ui.submit.textContent = hasCccd
                     ? "Xác nhận và Check-in"
-                    : "Lưu CCCD và Check-in";
+                    : "Lưu CCCD và nhận phòng";
             }
         };
     }
+
+    async function markNoShow(item) {
+    const confirmed = window.confirm(
+        `Xác nhận khách không đến nhận phòng đơn #${item.id}?\n` +
+        "Tiền cọc đã thanh toán sẽ không được hoàn lại."
+    );
+
+    if (!confirmed) return;
+
+    try {
+        const token = await getCsrfToken();
+
+        await api(
+            `/api/staff/bookings/${item.id}/no-show`,
+            {
+                method: "POST",
+                headers: {
+                    "X-CSRF-TOKEN": token
+                }
+            }
+        );
+
+        s.notify(
+            "Đã ghi nhận khách không đến nhận phòng.",
+            false
+        );
+
+        await load();
+
+    } catch (error) {
+        s.notify(error.message, true);
+    }
+}
 
     function render() {
         const page = create("div", "sc-page");
@@ -579,8 +615,18 @@ document.addEventListener("staff-auth-ready", () => {
 
         const statusSelect = document.createElement("select");
 
-        ["Tất cả", "Chờ nhận phòng", "Đang lưu trú"].forEach(x => {
-            statusSelect.add(new Option(x, x));
+        [
+            "Tất cả",
+            "Chờ nhận phòng",
+            "Đang lưu trú",
+            "No-show"
+        ].forEach(x => {
+            statusSelect.add(
+                new Option(
+                    x === "No-show" ? "Khách không đến" : x,
+                    x
+                )
+            );
         });
 
         statusSelect.value = filter;
@@ -598,7 +644,8 @@ document.addEventListener("staff-auth-ready", () => {
                 const active = [
                     "Đã xác nhận",
                     "Đã đặt cọc",
-                    "Đã nhận phòng"
+                    "Đã nhận phòng",
+                    "No-show"
                 ].includes(item.status);
 
                 const matchText = [
@@ -609,15 +656,22 @@ document.addEventListener("staff-auth-ready", () => {
                     .includes(keyword);
 
                 const matchStatus =
-                    filter === "Tất cả" ||
-                    (
-                        filter === "Chờ nhận phòng" &&
-                        ["Đã xác nhận", "Đã đặt cọc"].includes(item.status)
-                    ) ||
-                    (
-                        filter === "Đang lưu trú" &&
-                        item.status === "Đã nhận phòng"
-                    );
+                (
+                    filter === "Tất cả" &&
+                    item.status !== "No-show"
+                ) ||
+                (
+                    filter === "Chờ nhận phòng" &&
+                    ["Đã xác nhận", "Đã đặt cọc"].includes(item.status)
+                ) ||
+                (
+                    filter === "Đang lưu trú" &&
+                    item.status === "Đã nhận phòng"
+                ) ||
+                (
+                    filter === "No-show" &&
+                    item.status === "No-show"
+                );
 
                 return active && matchText && matchStatus;
             });
@@ -631,27 +685,57 @@ document.addEventListener("staff-auth-ready", () => {
                 if (
                     ["Đã xác nhận", "Đã đặt cọc"].includes(item.status)
                 ) {
-                    const button = create(
-                        "button",
-                        "sc-button",
-                        "Check-in"
+                    const today = new Date();
+                    today.setHours(0, 0, 0, 0);
+
+                    const arrivalDate = new Date(
+                        String(item.checkIn).slice(0, 10) + "T00:00:00"
                     );
 
-                    button.type = "button";
-
-                    button.addEventListener(
-                        "click",
-                        () => openCheckIn(item)
+                    const departureDate = new Date(
+                        String(item.checkOut).slice(0, 10) + "T00:00:00"
                     );
 
-                    actions.appendChild(button);
+                    if (departureDate > today) {
+                        const button = create(
+                            "button",
+                            "sc-button",
+                            "Nhận phòng"
+                        );
+
+                        button.type = "button";
+
+                        button.addEventListener(
+                            "click",
+                            () => openCheckIn(item)
+                        );
+
+                        actions.appendChild(button);
+                    }
+
+                    if (arrivalDate < today) {
+                        const noShowButton = create(
+                            "button",
+                            "sc-button sc-button-noshow",
+                            "Khách không đến"
+                        );
+
+                        noShowButton.type = "button";
+
+                        noShowButton.addEventListener(
+                            "click",
+                            () => markNoShow(item)
+                        );
+
+                        actions.appendChild(noShowButton);
+                    }
                 }
 
                 if (item.status === "Đã nhận phòng") {
                     const button = create(
                         "button",
                         "sc-button",
-                        "Check-out"
+                        "Trả phòng"
                     );
 
                     button.type = "button";

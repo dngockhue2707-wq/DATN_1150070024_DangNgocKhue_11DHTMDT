@@ -49,6 +49,7 @@ document.addEventListener("staff-auth-ready", () => {
             "Đã trả phòng": "completed",
             "Đã thanh toán": "completed",
             "Đã hủy": "cancelled",
+            "No-show": "cancelled",
             "Đã hoàn": "completed",
             "Từ chối": "cancelled"
         };
@@ -59,7 +60,9 @@ document.addEventListener("staff-auth-ready", () => {
     const badge = status => el(
         "span",
         "sb-status " + badgeClass(status),
-        status || "—"
+        status === "No-show"
+            ? "Khách không đến"
+            : (status || "—")
     );
 
     const actionButton = (title, handler, secondary = false) => {
@@ -753,9 +756,15 @@ document.addEventListener("staff-auth-ready", () => {
             "Đã đặt cọc",
             "Đã nhận phòng",
             "Đã trả phòng",
-            "Đã hủy"
+            "Đã hủy",
+            "No-show"
         ].forEach(value => {
-            status.add(new Option(value, value));
+            status.add(new Option(
+                value === "No-show"
+                    ? "Khách không đến"
+                    : value,
+                value
+            ));
         });
 
         status.value = selectedStatus;
@@ -837,6 +846,26 @@ document.addEventListener("staff-auth-ready", () => {
                         actionButton(
                             "Đổi phòng",
                             () => changeRoom(item),
+                            true
+                        )
+                    );
+                }
+
+                if (
+                    item.status === "Đã nhận phòng" &&
+                    !hasPendingCancellation(item.id)
+                ) {
+                    actions.appendChild(
+                        actionButton(
+                            "Gia hạn",
+                            () => window.extendStay(
+                                item,
+                                async message => {
+                                    s.notify(message, false);
+                                    await load();
+                                },
+                                message => s.notify(message, true)
+                            ),
                             true
                         )
                     );

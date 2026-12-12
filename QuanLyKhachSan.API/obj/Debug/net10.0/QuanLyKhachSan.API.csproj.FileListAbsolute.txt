@@ -147,7 +147,6 @@ D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.AP
 D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net10.0\compressed\ewyw27g48a-{0}-127kdg2ts4-127kdg2ts4.gz
 D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net10.0\compressed\mfwy7quqdf-{0}-qnzplxu6b6-qnzplxu6b6.gz
 D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net10.0\compressed\k2djkqj34c-{0}-x6npqcjqwn-x6npqcjqwn.gz
-D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net10.0\compressed\mu2ynpk2z2-{0}-qm5r9nmhi2-qm5r9nmhi2.gz
 D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net10.0\compressed\1pdq15weo3-{0}-98lc103u05-98lc103u05.gz
 D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net10.0\compressed\ak5s73vmns-{0}-1b6wyieixh-1b6wyieixh.gz
 D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net10.0\compressed\34g633jcpu-{0}-dfvdmakxxz-dfvdmakxxz.gz
@@ -168,7 +167,6 @@ D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.AP
 D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net10.0\compressed\651c15sq8t-{0}-345rcrddx5-345rcrddx5.gz
 D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net10.0\compressed\jzohrls5oa-{0}-r666o91mze-r666o91mze.gz
 D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net10.0\compressed\n22l2s7fjv-{0}-l4v62cn6s3-l4v62cn6s3.gz
-D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net10.0\compressed\kjp6btzfqr-{0}-pthqjhj98b-pthqjhj98b.gz
 D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net10.0\compressed\pvnau27ml4-{0}-bdhsuz5iqd-bdhsuz5iqd.gz
 D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net10.0\compressed\ajw4kjawwc-{0}-hwesjije0z-hwesjije0z.gz
 D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net10.0\compressed\7xwnu8ky7h-{0}-yiyieq1a2u-yiyieq1a2u.gz
@@ -176,7 +174,6 @@ D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.AP
 D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net10.0\compressed\u88kg63zz1-{0}-r6h42t0qv0-r6h42t0qv0.gz
 D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net10.0\compressed\xb734zhdr0-{0}-18psapg1r1-18psapg1r1.gz
 D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net10.0\compressed\jrppywazkg-{0}-gba774aeuo-gba774aeuo.gz
-D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net10.0\compressed\adtyht78gd-{0}-atqp1v6g63-atqp1v6g63.gz
 D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net10.0\compressed\x6hvomkzui-{0}-i51z9wgb41-i51z9wgb41.gz
 D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net10.0\compressed\csv1r6foyc-{0}-dc19ilbnd5-dc19ilbnd5.gz
 D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net10.0\compressed\8nrp7wtdcx-{0}-w4py6b9cs5-w4py6b9cs5.gz
@@ -186,13 +183,11 @@ D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.AP
 D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net10.0\compressed\ckwcrbyi8e-{0}-9cohxbr0pl-9cohxbr0pl.gz
 D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net10.0\compressed\0gxxgbj0aq-{0}-jcvu8063dg-jcvu8063dg.gz
 D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net10.0\compressed\i5tx46me0h-{0}-4ry7wruklq-4ry7wruklq.gz
-D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net10.0\compressed\152p416k3f-{0}-bit0n6xf1l-bit0n6xf1l.gz
 D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net10.0\compressed\mg1iyte1a8-{0}-ovndk147fp-ovndk147fp.gz
 D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net10.0\compressed\mx3raskrjn-{0}-usyigtswxk-usyigtswxk.gz
 D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net10.0\compressed\cgdtigepk4-{0}-t1rimk95py-t1rimk95py.gz
 D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net10.0\compressed\pwtzxvi0vl-{0}-yzikfdaj32-yzikfdaj32.gz
 D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net10.0\compressed\a3yjhe3cpe-{0}-zd3gyqaamr-zd3gyqaamr.gz
-D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net10.0\compressed\ywkmdtu8yk-{0}-q9ypskb0ty-q9ypskb0ty.gz
 D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net10.0\compressed\meb8t0f9az-{0}-32umswzv95-32umswzv95.gz
 D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net10.0\compressed\44pvs3dvbg-{0}-70lqaeu1kr-70lqaeu1kr.gz
 D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net10.0\compressed\19znfmcxh9-{0}-jq9h2avpvq-jq9h2avpvq.gz
@@ -200,7 +195,6 @@ D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.AP
 D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net10.0\compressed\q31awksvwz-{0}-ptzt9vgpru-ptzt9vgpru.gz
 D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net10.0\compressed\9fh590d7pa-{0}-8qwor2truh-8qwor2truh.gz
 D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net10.0\compressed\adlpe55hgq-{0}-ofmsgz82ji-ofmsgz82ji.gz
-D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net10.0\compressed\got3n1czte-{0}-rqrnmu0lor-rqrnmu0lor.gz
 D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net10.0\compressed\6b7750j0ne-{0}-ntad7uh6d2-ntad7uh6d2.gz
 D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net10.0\compressed\5xxzayvbzj-{0}-kbpxn0zt50-kbpxn0zt50.gz
 D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net10.0\compressed\84mnsoeo1n-{0}-unpllgsx15-unpllgsx15.gz
@@ -223,7 +217,6 @@ D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.AP
 D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net10.0\ref\QuanLyKhachSan.API.dll
 D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net10.0\compressed\ka0449k6mn-{0}-mptaet6meg-mptaet6meg.gz
 D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net10.0\compressed\ddn17qx57v-{0}-wvjm2gxq4y-wvjm2gxq4y.gz
-D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net10.0\compressed\vfh8hfibur-{0}-d26e35tlb6-d26e35tlb6.gz
 D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net10.0\compressed\0wqf1eyupy-{0}-tlk69nl90y-tlk69nl90y.gz
 D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net10.0\compressed\m3rb1no9px-{0}-j3bqn8sdj5-j3bqn8sdj5.gz
 D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net10.0\compressed\nouv7r5ve0-{0}-y1s165wibd-y1s165wibd.gz
@@ -246,7 +239,6 @@ D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.AP
 D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net10.0\compressed\44147hq9yk-{0}-h06g99e1c8-h06g99e1c8.gz
 D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net10.0\compressed\5qczeiskho-{0}-ob85a36sb1-ob85a36sb1.gz
 D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net10.0\compressed\ztn0f5lzk4-{0}-2safjfir5s-2safjfir5s.gz
-D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net10.0\compressed\x2l79v2se4-{0}-l9hvjx9gey-l9hvjx9gey.gz
 D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net10.0\compressed\n27ktvfrqr-{0}-3qnwj1h5so-3qnwj1h5so.gz
 D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net10.0\compressed\jkjs7nq348-{0}-r5kofewg3d-r5kofewg3d.gz
 D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net10.0\compressed\jfbd3bhzux-{0}-v4j8gzghi7-v4j8gzghi7.gz
@@ -256,11 +248,9 @@ D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.AP
 D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net10.0\compressed\s8skuw8mpt-{0}-cu6p96az8c-cu6p96az8c.gz
 D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net10.0\compressed\uy8t68bazz-{0}-0ac56evv1x-0ac56evv1x.gz
 D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net10.0\compressed\fju180tstd-{0}-935tnx7dc9-935tnx7dc9.gz
-D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net10.0\compressed\eghp7sp49n-{0}-aaa3r4w6ug-aaa3r4w6ug.gz
 D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net10.0\compressed\gbprgj7oun-{0}-vn1scwtyjv-vn1scwtyjv.gz
 D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net10.0\compressed\86jpthnjkk-{0}-xmsupjomin-xmsupjomin.gz
 D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net10.0\compressed\7ly0376fve-{0}-f0dmpc7ryt-f0dmpc7ryt.gz
-D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net10.0\compressed\lrfqiz0hmo-{0}-r4zmm1rus5-r4zmm1rus5.gz
 D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net10.0\compressed\9awy5w76a9-{0}-b2x99itime-b2x99itime.gz
 D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net10.0\compressed\ul1ba26ct6-{0}-e6mrli920y-e6mrli920y.gz
 D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net10.0\compressed\ajfyqgn18s-{0}-s8czdjzhqj-s8czdjzhqj.gz
@@ -287,7 +277,19 @@ D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.AP
 D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net10.0\compressed\68l3o48cbx-{0}-r6ji5o5srn-r6ji5o5srn.gz
 D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net10.0\compressed\e93rmbexf0-{0}-o34iztq9oa-o34iztq9oa.gz
 D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net10.0\compressed\0oy30kqdue-{0}-7eofq41f4z-7eofq41f4z.gz
-D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net10.0\compressed\wmceo2jg7j-{0}-jkovybnzji-jkovybnzji.gz
-D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net10.0\compressed\l9nb4s3qlt-{0}-z54pgfars7-z54pgfars7.gz
-D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net10.0\compressed\ybs0gjyxsw-{0}-on7vjrsim2-on7vjrsim2.gz
-D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net10.0\compressed\23914vnv78-{0}-6xr4tdn8gt-6xr4tdn8gt.gz
+D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net10.0\compressed\l9nb4s3qlt-{0}-a6m83e1kr7-a6m83e1kr7.gz
+D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net10.0\compressed\x2l79v2se4-{0}-qphbshdu1u-qphbshdu1u.gz
+D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net10.0\compressed\wmceo2jg7j-{0}-bao4lox9qn-bao4lox9qn.gz
+D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net10.0\compressed\vfh8hfibur-{0}-dho5mv598e-dho5mv598e.gz
+D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net10.0\compressed\eghp7sp49n-{0}-zqkz2kneth-zqkz2kneth.gz
+D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net10.0\compressed\mu2ynpk2z2-{0}-0oi7nakkft-0oi7nakkft.gz
+D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net10.0\compressed\ybs0gjyxsw-{0}-glegff5aee-glegff5aee.gz
+D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net10.0\compressed\kjp6btzfqr-{0}-gkk6awylp6-gkk6awylp6.gz
+D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net10.0\compressed\c7sfpkxmvc-{0}-u17k3l1e3c-u17k3l1e3c.gz
+D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net10.0\compressed\152p416k3f-{0}-8kg9u98auu-8kg9u98auu.gz
+D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net10.0\compressed\23914vnv78-{0}-2052l1omem-2052l1omem.gz
+D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net10.0\compressed\got3n1czte-{0}-xa0fk4cmkg-xa0fk4cmkg.gz
+D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net10.0\compressed\lrfqiz0hmo-{0}-8km0wv8ayc-8km0wv8ayc.gz
+D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net10.0\compressed\uysbslbb9g-{0}-kxkcs24les-kxkcs24les.gz
+D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net10.0\compressed\adtyht78gd-{0}-lbr1y91dtf-lbr1y91dtf.gz
+D:\cachocki\HK9_hk1_nam5_2026\doantotnghiep\web\QuanLyKhachSan\QuanLyKhachSan.API\obj\Debug\net10.0\compressed\ywkmdtu8yk-{0}-ghtr15pvmm-ghtr15pvmm.gz

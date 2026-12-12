@@ -313,9 +313,10 @@ document.addEventListener("DOMContentLoaded", async () => {
             amenitiesContainer.appendChild(span);
         });
 
-        // Giữ luồng đặt phòng hiện tại theo mã loại phòng.
+        // Truyền mã phòng cụ thể khách hàng đã chọn.
         const bookingParams = new URLSearchParams({
-            roomId: String(room.maLoaiPhong)
+            roomId: String(room.maPhong),
+            roomTypeId: String(room.maLoaiPhong)
         });
 
         // Giữ lại ngày nhận, ngày trả và số lượng khách.

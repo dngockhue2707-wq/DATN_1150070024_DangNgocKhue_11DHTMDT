@@ -280,3 +280,25 @@ body[data-page="check-in-out"] .staff-message:empty {
         flex: auto;
     }
 }
+.sc-button.sc-button-noshow {
+    background: #fff1f0;
+    color: #b42318;
+    border: 1px solid #e6b8b4;
+}
+
+.sc-button.sc-button-noshow:hover {
+    background: #b42318;
+    color: #ffffff;
+}
+
+.sc-status.noshow {
+    background: #fee2e2;
+    color: #b42318;
+}
+
+.sc-actions {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+    align-items: center;
+}

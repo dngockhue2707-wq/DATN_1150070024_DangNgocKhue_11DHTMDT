@@ -941,6 +941,147 @@ public class StaffController : ControllerBase
             throw;
         }
     }
+    
+    [HttpPost("bookings/{id:int}/no-show")]
+    public async Task<IActionResult> MarkNoShow(int id)
+    {
+        if (!await ValidCsrf())
+        {
+            return BadRequest(new
+            {
+                message = "Mã bảo vệ không hợp lệ."
+            });
+        }
+
+        int? accountId = AccountId();
+
+        if (!accountId.HasValue)
+        {
+            return Unauthorized(new
+            {
+                message = "Không xác định được tài khoản nhân viên."
+            });
+        }
+
+        var employeeId = await _db.Set<NhanVien>()
+            .Where(x => x.MaTaiKhoan == accountId.Value)
+            .Select(x => (int?)x.MaNhanVien)
+            .FirstOrDefaultAsync();
+
+        if (!employeeId.HasValue)
+        {
+            return BadRequest(new
+            {
+                message = "Không tìm thấy hồ sơ nhân viên."
+            });
+        }
+
+        var today = DateOnly.FromDateTime(DateTime.Today);
+
+        await using var transaction =
+            await _db.Database.BeginTransactionAsync(
+                IsolationLevel.Serializable);
+
+        try
+        {
+            var booking = await _db.Set<DatPhong>()
+                .FirstOrDefaultAsync(x =>
+                    x.MaDatPhong == id &&
+                    (x.TrangThai == "Đã xác nhận" ||
+                    x.TrangThai == "Đã đặt cọc"));
+
+            if (booking == null)
+            {
+                await transaction.RollbackAsync();
+
+                return BadRequest(new
+                {
+                    message = "Đơn không đủ điều kiện ghi nhận No-show."
+                });
+            }
+
+            if (booking.NgayNhanPhong >= today)
+            {
+                await transaction.RollbackAsync();
+
+                return BadRequest(new
+                {
+                    message = "Chỉ ghi nhận No-show khi đã qua ngày nhận phòng."
+                });
+            }
+
+            var roomIds = await _db.Set<ChiTietDatPhong>()
+                .Where(x => x.MaDatPhong == id)
+                .Select(x => x.MaPhong)
+                .Distinct()
+                .ToListAsync();
+
+            if (roomIds.Count == 0)
+            {
+                await transaction.RollbackAsync();
+
+                return BadRequest(new
+                {
+                    message = "Đơn chưa có phòng được phân bổ."
+                });
+            }
+
+            bool hasPendingCancellation = await _db
+                .Set<YeuCauHuyPhong>()
+                .AnyAsync(x =>
+                    x.MaDatPhong == id &&
+                    x.TrangThai == "Chờ xử lý");
+
+            if (hasPendingCancellation)
+            {
+                return BadRequest(new
+                {
+                    message = "Đơn đang có yêu cầu hủy. Vui lòng xử lý yêu cầu trước."
+                });
+            }
+
+            bool hasPendingPayment = await _db.Set<DatCoc>()
+                .AnyAsync(x =>
+                    x.MaDatPhong == id &&
+                    (x.TrangThai == "Chờ thanh toán" ||
+                    x.TrangThai == "Hết hạn"));
+
+            if (hasPendingPayment)
+            {
+                return BadRequest(new
+                {
+                    message = "Đơn còn giao dịch cần đối soát."
+                });
+            }
+
+            booking.TrangThai = "No-show";
+            booking.MaNhanVienXacNhan = employeeId.Value;
+            booking.NgayXacNhan = DateTime.Now;
+
+            string note =
+                $"No-show: Khách không đến nhận phòng. " +
+                $"Nhân viên xác nhận lúc {DateTime.Now:dd/MM/yyyy HH:mm}.";
+
+            booking.GhiChu = string.IsNullOrWhiteSpace(booking.GhiChu)
+                ? note
+                : booking.GhiChu + Environment.NewLine + note;
+
+            await _db.SaveChangesAsync();
+            await transaction.CommitAsync();
+
+            return Ok(new
+            {
+                success = true,
+                message = "Đã ghi nhận khách không đến nhận phòng. Tiền cọc được giữ theo chính sách."
+            });
+        }
+        catch
+        {
+            await transaction.RollbackAsync();
+            throw;
+        }
+    }
+
 
     [HttpPost("bookings/{id:int}/check-out")]
     public async Task<IActionResult> CheckOut(int id)

@@ -515,7 +515,9 @@ document.addEventListener("DOMContentLoaded", () => {
                     ],
                     [
                         "Trạng thái",
-                        booking.status
+                        booking.status === "No-show"
+                            ? "Quá hạn nhận phòng"
+                            : booking.status
                     ],
                     [
                         "Ngày đặt",
@@ -902,7 +904,8 @@ document.addEventListener("DOMContentLoaded", () => {
                 booking.status === "Đã đặt cọc" ||
                 booking.status === "Đã nhận phòng" ||
                 booking.status === "Đã trả phòng" ||
-                booking.status === "Đã hủy"
+                booking.status === "Đã hủy" ||
+                booking.status === "No-show"
             ) {
                 clearPaymentLink(bookingId);
             }
@@ -941,7 +944,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 element(
                     "span",
                     "my-booking-status",
-                    booking.status ||
+                    (booking.status === "No-show"
+                        ? "Khách không đến"
+                        : booking.status) ||
                     "Chưa cập nhật"
                 )
             );

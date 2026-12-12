@@ -13,6 +13,7 @@ namespace QuanLyKhachSan.API.Controllers;
 
 public class CreateBookingDto
 {
+    public int RoomId { get; set; }
     public int RoomTypeId { get; set; }
     public DateTime CheckIn { get; set; }
     public DateTime CheckOut { get; set; }
@@ -103,7 +104,8 @@ public class BookingController : ControllerBase
         DateTime end = dto.CheckOut.Date;
         int nights = (end - start).Days;
 
-        if (dto.RoomTypeId <= 0 ||
+        if (dto.RoomId <= 0 ||
+            dto.RoomTypeId <= 0 ||
             start < DateTime.Today ||
             nights < 1 || nights > 30 ||
             dto.Adults < 1 || dto.Adults > 20 ||
@@ -163,17 +165,19 @@ public class BookingController : ControllerBase
 
             var room = await _db.Phongs
                 .Where(x =>
+                    x.MaPhong == dto.RoomId &&
                     x.MaLoaiPhong == dto.RoomTypeId &&
                     x.TrangThai == "Trống" &&
                     !busyIds.Contains(x.MaPhong))
-                .OrderBy(x => x.MaPhong)
                 .FirstOrDefaultAsync();
 
             if (room == null)
+            {
                 return Conflict(new
                 {
-                    message = "Không còn phòng trống trong thời gian đã chọn."
+                    message = "Phòng bạn chọn không còn trống trong thời gian lưu trú. Vui lòng chọn phòng khác."
                 });
+            }
 
             decimal price = type.GiaCoBan;
             decimal total = price * nights;
