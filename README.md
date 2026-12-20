@@ -231,24 +231,7 @@ Lưu ý: VNPay Sandbox là môi trường thử nghiệm, không thực hiện g
 5. Theo dõi hóa đơn và thanh toán.
 6. Xem thống kê và báo cáo hoạt động kinh doanh.
 
-10. CHỨC NĂNG GỢI Ý PHÒNG
-Website sử dụng phương pháp Content-Based Recommendation kết hợp Weighted Scoring nhằm đề xuất các phòng phù hợp với nhu cầu của khách hàng.
-
-Hệ thống đánh giá mức độ phù hợp dựa trên năm tiêu chí và trọng số:
-| STT | Tiêu chí | Trọng số |
-|---|---|---|
-| 1 | Ngân sách | 35% |
-| 2 | Sức chứa | 25% |
-| 3 | Tiện nghi | 20% |
-| 4 | Diện tích | 10% |
-| 5 | Đánh giá | 10% |
-| | Tổng cộng | 100% |
-
-Điểm phù hợp được tính bằng cách tổng hợp điểm của từng tiêu chí theo trọng số đã thiết lập.
-Sau khi tính toán, hệ thống sắp xếp các phòng theo mức độ phù hợp và đề xuất tối đa 5 phòng để khách hàng tham khảo.
-Chức năng này giúp khách hàng thu hẹp danh sách lựa chọn và tìm kiếm phòng phù hợp với nhu cầu cá nhân.
-
-11. KIỂM TRA CHƯƠNG TRÌNH SAU KHI CÀI ĐẶT
+10. KIỂM TRA CHƯƠNG TRÌNH SAU KHI CÀI ĐẶT
 
 Sau khi hoàn tất cài đặt và cấu hình, thực hiện kiểm tra các chức năng sau:
 | STT | Chức năng | Nội dung kiểm tra |
@@ -265,8 +248,8 @@ Sau khi hoàn tất cài đặt và cấu hình, thực hiện kiểm tra các c
 | 10 | Quản lý phòng | Quản trị viên quản lý thông tin và tình trạng phòng |
 | 11 | Quản lý hóa đơn | Hiển thị và quản lý thông tin hóa đơn |
 
-12. CÁC LỖI THƯỜNG GẶP VÀ CÁCH KHẮC PHỤC
-12.1. Không chạy được Backend
+11. CÁC LỖI THƯỜNG GẶP VÀ CÁCH KHẮC PHỤC
+11.1. Không chạy được Backend
 Kiểm tra .NET SDK:
 dotnet --version
 
@@ -281,7 +264,7 @@ dotnet run
 
 Nếu xuất hiện lỗi, kiểm tra nội dung thông báo trong Terminal để xác định nguyên nhân.
 
-12.2. Không kết nối được SQL Server
+11.2. Không kết nối được SQL Server
 Nguyên nhân có thể do:
 - SQL Server chưa được khởi động.
 - Tên Server không chính xác.
@@ -296,7 +279,7 @@ Cách khắc phục:
 4. Cập nhật lại chuỗi kết nối.
 5. Khởi động lại Backend.
 
-12.3. Giao diện không hiển thị dữ liệu
+11.3. Giao diện không hiển thị dữ liệu
 Kiểm tra:
 1. Backend đang chạy.
 2. Địa chỉ API được cấu hình chính xác.
@@ -305,7 +288,7 @@ Kiểm tra:
 
 Có thể nhấn F12 → Console để xem thông báo lỗi của trình duyệt.
 
-12.4. Lỗi khi thanh toán VNPay
+11.4. Lỗi khi thanh toán VNPay
 Kiểm tra:
 - Thông tin cấu hình VNPay Sandbox.
 - Mã TmnCode.
@@ -315,7 +298,7 @@ Kiểm tra:
 
 Nếu thay đổi cổng chạy chương trình, cần cập nhật các địa chỉ liên quan đến thanh toán.
 
-13. LƯU Ý KHI CHẠY CHƯƠNG TRÌNH
+12. LƯU Ý KHI CHẠY CHƯƠNG TRÌNH
 - Cần khởi động SQL Server trước khi chạy Backend.
 - Cần chạy Backend trước khi sử dụng các chức năng lấy dữ liệu của Frontend.
 - Đảm bảo cấu hình kết nối cơ sở dữ liệu chính xác.
@@ -325,7 +308,7 @@ Nếu thay đổi cổng chạy chương trình, cần cập nhật các địa 
 - Các tài khoản phải được phân quyền phù hợp với từng nhóm người dùng.
 - Không đưa mật khẩu, khóa bí mật hoặc thông tin nhạy cảm lên GitHub công khai.
 
-14. KẾT LUẬN
+13. KẾT LUẬN
 
 Sau khi thực hiện đầy đủ các bước cài đặt và cấu hình, chương trình có thể được chạy trên môi trường localhost để phục vụ kiểm thử và trình bày đồ án.
 Website hỗ trợ các chức năng quản lý khách sạn, tìm kiếm và đặt phòng, thanh toán trực tuyến, quản lý hóa đơn và gợi ý phòng theo nhu cầu khách hàng. Qua đó, chương trình góp phần hỗ trợ hoạt động quản lý và nâng cao sự thuận tiện trong quá trình tìm kiếm, lựa chọn phòng của khách hàng.
